@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: beige;
+            margin: 0;
+            color: black;
+        }
+
+        header {
+            background-color: antiquewhite;
+            color: black;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: darkslategray;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid lightgrey;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: darkseagreen;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: seagreen;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: honeydew;
+            border-radius: 5px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: antiquewhite;
+            color: black;
+        }
+
+        @media (max-width: 700px) {
+            .container { width: 90%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Scholarship Management System</h1>
+    <p>Apply for scholarships and check your eligibility</p>
+</header>
+
+<div class="container">
+
+    <h2>Student Application Form</h2>
+
+    <form id="scholarshipForm">
+
+        <label for="name">Student Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label for="regno">Register Number:</label>
+        <input type="text" id="regno" placeholder="Enter register number" required>
+
+        <label for="department">Department:</label>
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option value="CSE">Computer Science</option>
+            <option value="ECE">Electronics</option>
+            <option value="EEE">Electrical</option>
+            <option value="IT">Information Technology</option>
+        </select>
+
+        <label for="income">Annual Family Income (Rs):</label>
+        <input type="number" id="income" placeholder="Enter family income" min="0" required>
+
+        <label for="percentage">12th Percentage:</label>
+        <input type="number" id="percentage" placeholder="Enter percentage" min="0" max="100" step="0.01" required>
+
+        <label for="category">Category:</label>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="OC">OC</option>
+            <option value="BC">BC</option>
+            <option value="MBC">MBC</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+        </select>
+
+        <label for="scholarship">Select Scholarship:</label>
+        <select id="scholarship" required>
+            <option value="">Select Scholarship</option>
+            <option value="https://scholarships.gov.in/">National Scholarship Portal</option>
+            <option value="https://jnanabhumi.ap.gov.in/">Andhra Pradesh JnanaBhumi</option>
+            <option value="https://scholarships.reliancefoundation.org/">Reliance Foundation Scholarship</option>
+            <option value="https://scholarships.gov.in/All-Scholarships">PM-USP Central Sector Scholarship</option>
+        </select>
+
+        <button type="button" onclick="visitScholarship()">Visit Official Portal</button>
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    <p>Scholarship Management System | Student Project</p>
+</footer>
+
+<script>
+    function addLine(parent, tag, text) {
+        var el = document.createElement(tag);
+        el.textContent = text;
+        parent.appendChild(el);
+    }
+
+    document.getElementById("scholarshipForm").onsubmit = function (event) {
+        event.preventDefault();
+
+        var name = document.getElementById("name").value.trim();
+        var regno = document.getElementById("regno").value.trim();
+        var department = document.getElementById("department").value;
+        var income = Number(document.getElementById("income").value);
+        var percentage = Number(document.getElementById("percentage").value);
+        var category = document.getElementById("category").value;
+        var scholarshipSelect = document.getElementById("scholarship");
+        var scholarshipName = scholarshipSelect.options[scholarshipSelect.selectedIndex].text.trim();
+
+        var status = (income <= 400000 && percentage >= 60)
+            ? "Eligible for scholarship"
+            : "Not eligible based on the sample criteria";
+
+        var result = document.getElementById("result");
+        result.innerHTML = "";
+        result.style.display = "block";
+
+        addLine(result, "h3", "Application Details");
+        addLine(result, "p", "Name: " + name);
+        addLine(result, "p", "Register Number: " + regno);
+        addLine(result, "p", "Department: " + department);
+        addLine(result, "p", "Family Income: Rs. " + income);
+        addLine(result, "p", "12th Percentage: " + percentage + "%");
+        addLine(result, "p", "Category: " + category);
+        addLine(result, "p", "Selected Scholarship: " + scholarshipName);
+        addLine(result, "h3", status);
+    };
+
+    function visitScholarship() {
+        var link = document.getElementById("scholarship").value;
+
+        if (link === "") {
+            alert("Please select a scholarship first");
+        } else {
+            window.open(link, "_blank", "noopener");
+        }
+    }
+</script>
+
+</body>
+</html>
